@@ -1,0 +1,265 @@
+const admin = [
+  {
+    id: 1,
+    firstName: "jerry",
+    email: "admin@example.com",
+    password: "123",
+  },
+];
+
+const employees = [
+  {
+    id: 1,
+    firstName: "John",
+    email: "e@e.com",
+    password: "123",
+    tasks: [
+      {
+        active: true,
+        newTask: true,
+        completed: false,
+        failed: false,
+        title: "Prepare report",
+        description: "Generate quarterly sales report",
+        date: "2025-06-01",
+        category: "Reporting",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: true,
+        failed: false,
+        title: "Team meeting",
+        description: "Attend the weekly team sync-up",
+        date: "2025-05-30",
+        category: "Meeting",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: false,
+        failed: true,
+        title: "Client feedback",
+        description: "Review feedback from client A",
+        date: "2025-05-28",
+        category: "Review",
+      },
+    ],
+    taskCounts: {
+      active: 1,
+      newTask: 1,
+      completed: 1,
+      failed: 1,
+    },
+  },
+  {
+    id: 2,
+    firstName: "Sara",
+    email: "employee2@example.com",
+    password: "123",
+    tasks: [
+      {
+        active: true,
+        newTask: true,
+        completed: false,
+        failed: false,
+        title: "Update website",
+        description: "Add new content to homepage",
+        date: "2025-06-02",
+        category: "Development",
+      },
+      {
+        active: true,
+        newTask: false,
+        completed: false,
+        failed: false,
+        title: "Fix bug #42",
+        description: "Resolve login issue",
+        date: "2025-06-03",
+        category: "Bugfix",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: true,
+        failed: false,
+        title: "Push deployment",
+        description: "Deploy release v1.2.3",
+        date: "2025-05-31",
+        category: "Deployment",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: false,
+        failed: true,
+        title: "Update documentation",
+        description: "Update outdated API docs",
+        date: "2025-05-29",
+        category: "Documentation",
+      },
+    ],
+    taskCounts: {
+      active: 2,
+      newTask: 1,
+      completed: 1,
+      failed: 1,
+    },
+  },
+  {
+    id: 3,
+    firstName: "David",
+    email: "employee3@example.com",
+    password: "123",
+    tasks: [
+      {
+        active: true,
+        newTask: true,
+        completed: false,
+        failed: false,
+        title: "Market analysis",
+        description: "Analyze competitor pricing",
+        date: "2025-06-01",
+        category: "Research",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: true,
+        failed: false,
+        title: "Write blog post",
+        description: "Draft blog on industry trends",
+        date: "2025-05-30",
+        category: "Content",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: false,
+        failed: true,
+        title: "Social media plan",
+        description: "Create social strategy for June",
+        date: "2025-05-28",
+        category: "Marketing",
+      },
+    ],
+    taskCounts: {
+      active: 1,
+      newTask: 1,
+      completed: 1,
+      failed: 1,
+    },
+  },
+  {
+    id: 4,
+    firstName: "Emma",
+    email: "employee4@example.com",
+    password: "123",
+    tasks: [
+      {
+        active: true,
+        newTask: true,
+        completed: false,
+        failed: false,
+        title: "Inventory check",
+        description: "Audit warehouse stock",
+        date: "2025-06-02",
+        category: "Logistics",
+      },
+      {
+        active: true,
+        newTask: false,
+        completed: false,
+        failed: false,
+        title: "Order supplies",
+        description: "Order new office supplies",
+        date: "2025-06-01",
+        category: "Procurement",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: true,
+        failed: false,
+        title: "Vendor meeting",
+        description: "Meet vendor for hardware quote",
+        date: "2025-05-31",
+        category: "Vendor Relations",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: false,
+        failed: true,
+        title: "Clean storage",
+        description: "Clear unused materials",
+        date: "2025-05-29",
+        category: "Maintenance",
+      },
+    ],
+    taskCounts: {
+      active: 2,
+      newTask: 1,
+      completed: 1,
+      failed: 1,
+    },
+  },
+  {
+    id: 5,
+    firstName: "Olivia",
+    email: "employee5@example.com",
+    password: "123",
+    tasks: [
+      {
+        active: true,
+        newTask: true,
+        completed: false,
+        failed: false,
+        title: "Employee onboarding",
+        description: "Train new hires on tools",
+        date: "2025-06-01",
+        category: "HR",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: true,
+        failed: false,
+        title: "Payroll processing",
+        description: "Complete May payroll",
+        date: "2025-05-30",
+        category: "Finance",
+      },
+      {
+        active: false,
+        newTask: false,
+        completed: false,
+        failed: true,
+        title: "Policy draft",
+        description: "Draft new leave policy",
+        date: "2025-05-28",
+        category: "Policy",
+      },
+    ],
+    taskCounts: {
+      active: 1,
+      newTask: 1,
+      completed: 1,
+      failed: 1,
+    },
+  },
+];
+
+
+
+
+export const setLocalStorage = () => {
+  localStorage.setItem("employees", JSON.stringify(employees));
+  localStorage.setItem("admin", JSON.stringify(admin));
+};
+export const getLocalStorage = () => {
+  const employees = JSON.parse(localStorage.getItem("employees"));
+  const admin = JSON.parse(localStorage.getItem("admin"));
+
+  return { employees, admin };
+};
